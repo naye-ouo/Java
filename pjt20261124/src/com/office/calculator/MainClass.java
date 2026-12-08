@@ -21,7 +21,7 @@ public class MainClass {
 		
 		calculator.execute();
 		
-		
+		scanner.close();
 		
 	}
 	
