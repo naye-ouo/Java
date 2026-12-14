@@ -13,7 +13,7 @@ public class MemberService {
 	}
 
 	public int signup(MemberDto memberDto) {
-	// 중복 ID 확인
+	// 중복 ID 확인 요청
 		String memId = memberDto.getMemId();
 		boolean duplicateResult = memberDao.checkDuplicateId(memId);
 		
@@ -22,10 +22,14 @@ public class MemberService {
 		// System.out.println("중복 검사 결과 :" + duplicateResult);
 		
 		if (duplicateResult == true) {
+			
 			return 0; // 중복 ID 있음 회원가입 실패
+			
 		} else {
+			
 			memberDao.insertMember(memberDto);
 			memoService.createMemoList(memId);
+			
 			return 1; // 중복 ID 없음 회원가입 성공 HashMap 에 추가, 메모리스트 생성
 		}
 
